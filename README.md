@@ -1,10 +1,34 @@
-# CyberTools
+## Quick Start
 
-This repository is a small, organized collection of **tools and resources** for **red teaming**, **Active Directory**, **reverse engineering**, and **exploit development**.
-Each entry includes a short description and a direct link.
+This is a static browser-based index of cybersecurity tools and learning resources.
 
-> The main list of tools and resources comes from a language model (LLM) and was adapted for simple navigation.
+Run it locally from the repository root:
 
-## Purpose
+```bash
+python3 -m http.server 8000
+```
 
-Provide a **quick-access hub** for essential material used in offensive security and technical analysis workflows.
+Open [http://localhost:8000](http://localhost:8000) in a browser.
+
+## Usage
+
+- Search by resource name, category, type, description, or URL.
+- Filter by category, subcategory, type, cost, skill level, or priority.
+- Click a column heading to sort the results.
+- Click a resource URL to open its source.
+
+## Updating the data
+
+Edit `Resources.csv`, then regenerate the data used by the site:
+
+```bash
+python3 converter.py
+```
+
+Commit both `Resources.csv` and `resources.json` when the data changes.
+
+## Notes
+
+- No installation or dependencies are required.
+- Serve the files over HTTP. Opening `index.html` directly may prevent the browser from loading `resources.json`.
+- The site is static and can be deployed to any static web host.
